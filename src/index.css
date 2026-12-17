@@ -105,6 +105,22 @@
     box-shadow: var(--shadow-card);
   }
 
+  .blog-post-content-rtl {
+    direction: rtl;
+    text-align: right;
+  }
+  .blog-post-content-rtl ul,
+  .blog-post-content-rtl ol {
+    padding-right: 1.625em;
+    padding-left: 0;
+  }
+  .blog-post-content-rtl blockquote {
+    border-right: 0.25rem solid hsl(var(--primary));
+    border-left: 0;
+    padding-right: 1em;
+    padding-left: 0;
+  }
+
   /* Islamic geometric overlay */
   .islamic-overlay {
     position: relative;

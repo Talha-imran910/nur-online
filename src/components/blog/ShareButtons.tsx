@@ -4,16 +4,16 @@ import { useToast } from "@/hooks/use-toast";
 import { Copy, Check } from "lucide-react";
 
 interface Props {
-  url: string;
   title: string;
 }
 
-export default function ShareButtons({ url, title }: Props) {
+export default function ShareButtons({ title }: Props) {
   const { toast } = useToast();
   const [copied, setCopied] = useState(false);
 
   const share = (target: "whatsapp" | "facebook") => {
-    const text = encodeURIComponent(`${title} — ${url}`);
+    const url = window.location.href;
+    const text = encodeURIComponent(`${title}\n${url}`);
     const href =
       target === "whatsapp"
         ? `https://wa.me/?text=${text}`
@@ -23,7 +23,7 @@ export default function ShareButtons({ url, title }: Props) {
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(window.location.href);
       setCopied(true);
       toast({ title: "Link copied!" });
       setTimeout(() => setCopied(false), 1800);

@@ -44,6 +44,11 @@ export default function BlogPost() {
     () => (post?.content ? DOMPurify.sanitize(post.content, { ADD_ATTR: ["target", "rel"] }) : ""),
     [post?.content]
   );
+  const isRtlPost = Boolean(
+    post && /[\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]/.test(
+      `${post.title} ${post.excerpt || ""} ${post.content.replace(/<[^>]*>/g, " ")}`
+    )
+  );
 
   if (isLoading) {
     return (
@@ -141,7 +146,10 @@ export default function BlogPost() {
           </div>
         )}
         {!post.coverImage && <div className="absolute inset-0 gradient-hero" />}
-        <div className="relative z-10 container mx-auto px-4 py-16 max-w-3xl">
+        <div
+          dir={isRtlPost ? "rtl" : "ltr"}
+          className={`relative z-10 container mx-auto px-4 py-16 max-w-3xl ${isRtlPost ? "text-right" : "text-left"}`}
+        >
           <Link to="/blog" className="inline-flex items-center gap-1.5 text-cream/70 hover:text-cream text-sm mb-6">
             <ArrowLeft className="h-4 w-4" /> All posts
           </Link>
@@ -164,12 +172,13 @@ export default function BlogPost() {
       <section className="py-16 px-4">
         <div className="container mx-auto max-w-3xl">
           <article
-            className="prose prose-emerald max-w-none prose-headings:font-serif prose-headings:text-foreground prose-a:text-gold prose-strong:text-foreground prose-blockquote:border-l-primary prose-img:rounded-xl"
+            dir={isRtlPost ? "rtl" : "ltr"}
+            className={`prose prose-emerald max-w-none prose-headings:font-serif prose-headings:text-foreground prose-a:text-gold prose-strong:text-foreground prose-blockquote:border-l-primary prose-img:rounded-xl ${isRtlPost ? "text-right blog-post-content-rtl" : "text-left"}`}
             dangerouslySetInnerHTML={{ __html: cleanHtml }}
           />
 
           <div className="mt-8 pt-6 border-t border-border/50">
-            <ShareButtons url={canonical} title={post.title} />
+            <ShareButtons title={post.title} />
           </div>
 
           {post.category === "event-qa" && post.qaItems && post.qaItems.length > 0 && (
